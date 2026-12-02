@@ -187,10 +187,14 @@ sudo snap restart percona-valkey.valkey-admin
 While it runs, the console's collectors poll the server every 5–60
 seconds. Its hot-keys view, once you start it in the UI, runs `MONITOR`
 for 10 seconds out of every 20 until you stop it, which slows a busy
-server. Tune or remove collectors in
-`/var/snap/percona-valkey/common/admin/metrics-config.yml` (created on
-first start, kept across restarts and refreshes), then restart the
-service.
+server. Collector settings can be changed in the UI. On first connection
+the console copies the template
+`/var/snap/percona-valkey/common/admin/metrics-config.yml` into a folder
+per connection under `/var/snap/percona-valkey/common/admin/`, and the
+running console reads only that copy: editing the template affects new
+connections only. To change an existing connection by hand, edit its
+`config.yml` there as `snap_daemon` (for example
+`sudo -u snap_daemon nano <dir>/config.yml`) and restart the service.
 
 ## Testing
 
