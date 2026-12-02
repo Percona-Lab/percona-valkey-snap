@@ -54,9 +54,15 @@ if [ ! -d "${DATA}" ]; then
 fi
 # The server copies this file per connection and the UI writes it back, so
 # it must exist and be writable; seed it once and keep user edits after.
+# Write it as snap_daemon: under snap confinement root has no
+# CAP_DAC_OVERRIDE, so it cannot create files in the 0750 snap_daemon dir.
 if [ ! -f "${COLLECTOR_CONFIG}" ]; then
-    cp "${ADMIN_ROOT}/apps/metrics/config.yml" "${COLLECTOR_CONFIG}"
-    if id snap_daemon >/dev/null 2>&1; then chown snap_daemon:root "${COLLECTOR_CONFIG}"; fi
+    if id snap_daemon >/dev/null 2>&1; then
+        "${SNAP}/usr/bin/setpriv" --clear-groups --reuid snap_daemon --regid snap_daemon -- \
+            cp "${ADMIN_ROOT}/apps/metrics/config.yml" "${COLLECTOR_CONFIG}"
+    else
+        cp "${ADMIN_ROOT}/apps/metrics/config.yml" "${COLLECTOR_CONFIG}"
+    fi
 fi
 
 export DEPLOYMENT_MODE=Web
