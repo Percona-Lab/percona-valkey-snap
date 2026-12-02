@@ -54,9 +54,9 @@ platforms:
 system-usernames:
   snap_daemon: shared
 
-contact: https://github.com/EvgeniyPatlan/percona-valkey-snap
-issues: https://github.com/EvgeniyPatlan/percona-valkey-snap/issues
-source-code: https://github.com/EvgeniyPatlan/percona-valkey-snap
+contact: https://github.com/Percona-Lab/percona-valkey-snap
+issues: https://github.com/Percona-Lab/percona-valkey-snap/issues
+source-code: https://github.com/Percona-Lab/percona-valkey-snap
 website: https://www.percona.com/valkey
 
 hooks:

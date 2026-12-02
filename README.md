@@ -46,7 +46,7 @@ arm64) and runs the full spread suite against it.
 ### From source
 
 ```
-git clone https://github.com/EvgeniyPatlan/percona-valkey-snap.git
+git clone https://github.com/Percona-Lab/percona-valkey-snap.git
 cd percona-valkey-snap
 snapcraft pack
 sudo snap install ./percona-valkey_*.snap --dangerous --jailmode
