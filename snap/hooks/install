@@ -46,3 +46,9 @@ chown -R snap_daemon:root "${RUN}"
 # touch, same shape as ETC/LOGS/RUN.
 mkdir -p -m 750 "${DATA}"
 chown snap_daemon:root "${DATA}"
+
+# Valkey Admin data (collector config + per-connection state). Same
+# one-touch rule as DATA above; valkey-admin.sh recreates it if missing.
+ADMIN_DATA="${SNAP_COMMON}/admin"
+mkdir -p -m 750 "${ADMIN_DATA}"
+chown snap_daemon:root "${ADMIN_DATA}"
