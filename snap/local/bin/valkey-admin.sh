@@ -30,7 +30,8 @@ setting() {
 }
 
 require_port() {
-    if ! [[ "$2" =~ ^[0-9]+$ ]] || (( 10#$2 < 1 || 10#$2 > 65535 )); then
+    # No leading zeros (node rejects them) and at most 5 digits (no overflow).
+    if ! [[ "$2" =~ ^[1-9][0-9]{0,4}$ ]] || (( $2 > 65535 )); then
         echo "valkey-admin: invalid admin.$1: $2" >&2
         exit 1
     fi
@@ -65,8 +66,18 @@ if [ ! -f "${COLLECTOR_CONFIG}" ]; then
     fi
 fi
 
+# Each metrics collector registers back with the server at
+# SERVER_HOST:SERVER_PORT (upstream defaults: localhost:8080) and exits if it
+# can't, so they must follow admin.port and admin.bind.
+case "${BIND}" in
+    127.0.0.1 | 0.0.0.0 | :: ) SERVER_HOST=127.0.0.1 ;;
+    *:* ) SERVER_HOST="[${BIND}]" ;;
+    * ) SERVER_HOST="${BIND}" ;;
+esac
+
 export DEPLOYMENT_MODE=Web
 export PORT SERVER_BIND_HOST="${BIND}"
+export SERVER_PORT="${PORT}" SERVER_HOST
 export DATA_DIR="${DATA}" CONFIG_PATH="${COLLECTOR_CONFIG}"
 export VALKEY_HOST VALKEY_PORT
 if [ -n "${VALKEY_USERNAME}" ]; then export VALKEY_USERNAME; else unset VALKEY_USERNAME; fi

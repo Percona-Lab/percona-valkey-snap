@@ -43,17 +43,21 @@ execute: |
   wait_http_200 8080
   grep -qx '# marker' "${DATA}/metrics-config.yml"
 
-  echo "admin.port moves the listener"
+  echo "admin.port moves the listener, and collectors follow it"
   snap set percona-valkey admin.port=8081
   snap restart "${ADMIN}"
   wait_http_200 8081
   [ "$(http_code 8080)" = 000 ]
+  wait_collector
+  # collectors exit ~30 s after failing to register with the server
+  sleep 45
+  [ "$(other_clients)" -ge 1 ]
 
   echo "An invalid admin.port stops only valkey-admin"
   snap set percona-valkey admin.port=abc
   snap restart "${ADMIN}" || true
   sleep 10
-  ! snap services "${ADMIN}" | grep -qE '\sactive'
+  if snap services "${ADMIN}" | grep -qE '\sactive'; then exit 1; fi
   journalctl -u snap.${ADMIN}.service --no-pager | grep -q 'invalid admin.port: abc'
   percona-valkey.valkey-cli ping | grep -q PONG
   snap unset percona-valkey admin.port
