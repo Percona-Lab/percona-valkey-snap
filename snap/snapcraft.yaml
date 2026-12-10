@@ -1,5 +1,5 @@
 name: percona-valkey
-version: '9.2.1-2'
+version: '9.2.2-1'
 summary: Percona for Valkey with all bundle modules in a snap.
 description: |
   Percona for Valkey packages Valkey — the open-source, Linux
@@ -153,16 +153,16 @@ parts:
   packages-deb:
     plugin: nil
     stage-packages:
-      - percona-valkey-server=1:9.2.1-2.resolute
-      - percona-valkey-tools=1:9.2.1-2.resolute
-      - percona-valkey-sentinel=1:9.2.1-2.resolute
-      - percona-valkey-compat-redis=1:9.2.1-2.resolute
-      - percona-valkey-json=1.0.3-3.resolute
-      - percona-valkey-bloom=1.0.1-6.resolute
-      - percona-valkey-search=1.2.1-3.resolute
-      - percona-valkey-audit=1.0.0-6.resolute
-      - percona-valkey-ldap=1.1.1-6.resolute
-      - percona-valkey-admin-server=1.3.0-3.resolute
+      - percona-valkey-server=1:9.2.2-1.resolute
+      - percona-valkey-tools=1:9.2.2-1.resolute
+      - percona-valkey-sentinel=1:9.2.2-1.resolute
+      - percona-valkey-compat-redis=1:9.2.2-1.resolute
+      - percona-valkey-json=1.0.3-4.resolute
+      - percona-valkey-bloom=1.0.1-7.resolute
+      - percona-valkey-search=1.3.0-1.resolute
+      - percona-valkey-audit=1.0.0-7.resolute
+      - percona-valkey-ldap=1.1.1-7.resolute
+      - percona-valkey-admin-server=1.3.0-4.resolute
       - nodejs
       - util-linux
 
